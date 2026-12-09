@@ -7,7 +7,7 @@ const site = {
 
 const pages = [
   ['About', 'about.html'],
-  ['Riders', 'drivers.html'],
+  ['Riders', 'rider/'],
   ['FAQs', 'faq.html'],
   ['Contact', 'contact.html'],
 ];
