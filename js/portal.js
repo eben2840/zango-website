@@ -3,7 +3,6 @@
 const portal = {
   main: '..',
   appStore: 'https://apps.apple.com/app/zango-app/id6759971160',
-  email: 'ebenmills200@gmail.com',
 };
 
 const pages = [
@@ -37,16 +36,12 @@ document.querySelector('#footer').innerHTML = `
       <div>${brand}<p>Deliver food on foot, by bicycle or by motorbike, and get paid by mobile money.</p></div>
       <div><h3>Riders</h3>${pages.map(link).join('')}</div>
       <div><h3>Zango</h3>${mainSite.map(link).join('')}</div>
-      <div><h3>Get in touch</h3><a data-email></a><a data-app-store>Download on the App Store</a></div>
+      <div><h3>Get in touch</h3><a href="../contact.html">Contact Zango</a><a data-app-store>Download on the App Store</a></div>
     </div>
     <p class="legal">© ${new Date().getFullYear()} Zango. All rights reserved.</p>
   </div>`;
 
 document.querySelectorAll('[data-app-store]').forEach((a) => { a.href = portal.appStore; });
-document.querySelectorAll('[data-email]').forEach((a) => {
-  a.href = `mailto:${portal.email}`;
-  a.textContent = a.textContent || portal.email;
-});
 
 const nav = document.querySelector('.nav');
 document.querySelector('.menu-button').addEventListener('click', () => nav.classList.toggle('open'));

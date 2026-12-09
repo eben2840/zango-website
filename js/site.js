@@ -1,5 +1,5 @@
 // The details every page shares, and the header and footer built from them.
-// Change a link or the contact email here and every page follows.
+// Change a link here and every page follows. The email is only where the feedback form sends to.
 const site = {
   appStore: 'https://apps.apple.com/app/zango-app/id6759971160',
   email: 'ebenmills200@gmail.com',
@@ -36,16 +36,12 @@ document.querySelector('#footer').innerHTML = `
       <div>${brand}<p>Food from restaurants near you, paid for by mobile money and brought to your door.</p></div>
       <div><h3>Zango</h3>${pages.map(link).join('')}</div>
       <div><h3>Policies</h3>${policies.map(link).join('')}</div>
-      <div><h3>Get in touch</h3><a data-email></a><a data-app-store>Download on the App Store</a></div>
+      <div><h3>Get in touch</h3><a href="contact.html">Contact us</a><a data-app-store>Download on the App Store</a></div>
     </div>
     <p class="legal">© ${new Date().getFullYear()} Zango. All rights reserved.</p>
   </div>`;
 
 document.querySelectorAll('[data-app-store]').forEach((a) => { a.href = site.appStore; });
-document.querySelectorAll('[data-email]').forEach((a) => {
-  a.href = `mailto:${site.email}`;
-  a.textContent = a.textContent || site.email;
-});
 
 const nav = document.querySelector('.nav');
 document.querySelector('.menu-button').addEventListener('click', () => nav.classList.toggle('open'));
