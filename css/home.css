@@ -1,0 +1,87 @@
+/* Top of the home page: the hero and the scrolling strip of words. */
+.hero { padding: 56px 0 48px; }
+
+.hero .wrap { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
+
+.hero mark { display: inline-block; padding: 0 0.14em; border-radius: 0.18em; background: var(--gold); color: var(--ink); transform: rotate(-2deg); }
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.eyebrow i { width: 10px; height: 10px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+
+@keyframes pulse { 70%, 100% { box-shadow: 0 0 0 10px rgba(0, 86, 43, 0); } 0% { box-shadow: 0 0 0 0 rgba(0, 86, 43, 0.5); } }
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 32px 0 28px; }
+
+.networks { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; font-weight: 600; color: var(--muted); }
+
+.networks img { width: 46px; border-radius: 8px; box-shadow: 0 0 0 1px var(--line); }
+
+.stage { position: relative; justify-self: center; padding: 28px 0; }
+
+.stage::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 440px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--gold);
+  transform: translate(-50%, -50%);
+}
+
+.mockup { position: relative; width: 380px; filter: drop-shadow(0 36px 36px rgba(0, 61, 31, 0.4)); animation: float 6s ease-in-out infinite; }
+
+.chip {
+  position: absolute;
+  display: grid;
+  padding: 12px 18px 12px 46px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: var(--shadow);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted);
+  white-space: nowrap;
+  animation: float 5s ease-in-out infinite;
+}
+
+.chip b { font-size: 14px; color: var(--ink); }
+
+.chip::before { content: ""; position: absolute; top: 50%; left: 16px; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%; background: var(--green); }
+
+.chip.one { top: 6%; left: -120px; }
+
+.chip.two { bottom: 9%; right: -70px; animation-delay: -2.5s; }
+
+.chip.two::before { background: var(--gold); }
+
+.marquee { margin: 40px -12px; padding: 18px 0; overflow: hidden; background: var(--green-dark); color: var(--lime); rotate: -1.5deg; }
+
+.track { display: flex; width: max-content; animation: slide 30s linear infinite; }
+
+.track span { padding-left: 40px; font: 800 24px var(--display); white-space: nowrap; }
+
+.track span::after { content: "✦"; padding-left: 40px; color: var(--gold); }
+
+@keyframes slide { to { transform: translateX(-50%); } }
+
+@media (max-width: 860px) {
+  .hero .wrap { grid-template-columns: 1fr; }
+  .stage::before { width: 330px; }
+  .mockup { width: 290px; }
+  .chip.one { top: 0; left: -24px; }
+  .chip.two { bottom: 4%; right: -24px; }
+}

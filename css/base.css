@@ -1,0 +1,99 @@
+/* Colours, type, buttons and motion shared by every page. Colours match the app (app_theme.dart). */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=Inter:wght@400..700&display=swap");
+
+:root {
+  --green: #00562b;
+  --green-dark: #003d1f;
+  --green-soft: #e4f1e8;
+  --lime: #eefcd9;
+  --gold: #facc15;
+  --ink: #0d1f15;
+  --muted: #5b6b62;
+  --page: #f7f8f3;
+  --line: rgba(0, 61, 31, 0.1);
+  --radius: 28px;
+  --shadow: 0 24px 50px -24px rgba(0, 61, 31, 0.35);
+  --display: "Bricolage Grotesque", Inter, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--page);
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: var(--green); }
+
+h1, h2, h3 { margin: 0 0 16px; font-family: var(--display); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; }
+
+h1 { font-size: clamp(44px, 7.4vw, 86px); }
+
+h2 { font-size: clamp(32px, 4.6vw, 54px); }
+
+h3 { font-size: 23px; letter-spacing: -0.02em; }
+
+p { margin: 0 0 16px; }
+
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+.section { padding: 96px 0; }
+
+.lead { max-width: 560px; font-size: 19px; color: var(--muted); }
+
+.button {
+  display: inline-block;
+  padding: 16px 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--green);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.button:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+
+.button.gold { background: var(--gold); color: var(--ink); }
+
+.button.ghost { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+
+.grid { display: grid; gap: 20px; }
+
+.grid.three { grid-template-columns: repeat(3, 1fr); }
+
+.grid.four { grid-template-columns: repeat(4, 1fr); }
+
+/* js/motion.js adds .motion to the page and .in to each .reveal as it scrolls into view. */
+.motion .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+
+.motion .reveal.in { opacity: 1; transform: none; }
+
+.grid > .reveal:nth-child(2) { transition-delay: 0.08s; }
+
+.grid > .reveal:nth-child(3) { transition-delay: 0.16s; }
+
+.grid > .reveal:nth-child(4) { transition-delay: 0.24s; }
+
+@keyframes float { 50% { translate: 0 -12px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+@media (max-width: 860px) {
+  .section { padding: 64px 0; }
+  .grid.three, .grid.four { grid-template-columns: 1fr; }
+}

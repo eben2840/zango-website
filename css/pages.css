@@ -1,0 +1,78 @@
+/* The title band, long text, FAQ list and contact form. */
+.title-band { position: relative; overflow: hidden; margin: 24px 12px 0; padding: 88px 0 112px; border-radius: 48px; background: var(--green-dark); color: var(--lime); }
+
+.title-band::after { content: ""; position: absolute; right: -80px; bottom: -160px; width: 420px; aspect-ratio: 1; border-radius: 50%; background: var(--gold); }
+
+.title-band .wrap { position: relative; z-index: 1; }
+
+.title-band h1 { max-width: 760px; font-size: clamp(40px, 6vw, 72px); }
+
+.title-band p { margin: 0; font-size: 19px; opacity: 0.75; }
+
+.prose {
+  position: relative;
+  max-width: 820px;
+  margin: -56px auto 80px;
+  padding: 56px;
+  border-radius: 36px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.prose h2 { margin-top: 48px; font-size: 28px; letter-spacing: -0.02em; }
+
+.prose > h2:first-child { margin-top: 0; }
+
+.prose li { margin-bottom: 8px; }
+
+.prose ul, .prose ol { margin: 0 0 16px; padding-left: 22px; }
+
+.prose li::marker { color: var(--green); font-weight: 700; }
+
+.faq details { margin-bottom: 12px; padding: 20px 24px; border-radius: 22px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow 0.2s ease; }
+
+.prose.faq details { background: var(--page); }
+
+.faq details[open] { box-shadow: inset 0 0 0 2px var(--green); }
+
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; cursor: pointer; font-size: 18px; font-weight: 700; list-style: none; }
+
+.faq summary::-webkit-details-marker { display: none; }
+
+.faq summary::after {
+  content: "+";
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--gold);
+  font-size: 22px;
+  line-height: 1;
+  transition: rotate 0.25s ease;
+}
+
+.faq details[open] summary::after { rotate: 45deg; }
+
+.faq details p { margin: 12px 0 0; color: var(--muted); }
+
+.note { margin: 32px 0 0; padding: 22px 26px; border-radius: 22px; background: var(--gold); font-weight: 600; }
+
+.form { display: grid; gap: 16px; margin-top: 24px; }
+
+.form label { display: grid; gap: 8px; font-weight: 700; }
+
+.form input, .form textarea { padding: 16px 18px; border: 0; border-radius: 18px; background: var(--page); box-shadow: inset 0 0 0 1px var(--line); font: inherit; }
+
+.form input:focus, .form textarea:focus { outline: 0; box-shadow: inset 0 0 0 2px var(--green); }
+
+.form textarea { min-height: 150px; resize: vertical; }
+
+.form button { justify-self: start; }
+
+@media (max-width: 860px) {
+  .title-band { padding: 64px 0 96px; border-radius: 32px; }
+  .title-band::after { width: 200px; right: -70px; bottom: -110px; }
+  .prose { margin: -48px 12px 56px; padding: 32px 22px; border-radius: 28px; }
+}

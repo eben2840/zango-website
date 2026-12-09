@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Zango</title>
+  <meta name="description" content="Contact Zango about an order, a refund or driving with us, or send us your feedback.">
+  <link rel="icon" href="images/icon.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header class="header" id="header"></header>
+
+  <section class="title-band">
+    <div class="wrap">
+      <h1>Contact us</h1>
+      <p>Help with an order, a refund or your account, and feedback on the service.</p>
+    </div>
+  </section>
+
+  <main class="wrap prose">
+    <h2>Email</h2>
+    <p>Write to <a data-email></a>. For help with an order, include the name on your account and the restaurant you ordered from.</p>
+
+    <h2>Before you write</h2>
+    <p>The <a href="faq.html">FAQs</a> answer the common questions, and the <a href="refunds.html">Delivery and Refund Policy</a> explains cancellations and refunds.</p>
+
+    <h2>Customer feedback</h2>
+    <p>Tell us what went well and what we should fix. Sending this form opens your email app with your message ready to send.</p>
+    <form class="form" id="feedback">
+      <label>Your name<input name="sender" required></label>
+      <label>Your feedback<textarea name="message" required></textarea></label>
+      <button class="button" type="submit">Send feedback</button>
+    </form>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+  <script src="js/site.js"></script>
+  <script src="js/feedback.js"></script>
+</body>
+</html>
