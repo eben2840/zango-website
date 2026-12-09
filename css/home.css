@@ -1,5 +1,5 @@
 /* Top of the home page: the hero and the scrolling strip of words. */
-.hero { padding: 56px 0 48px; }
+.hero { padding: 56px 0 48px; overflow: hidden; }
 
 .hero .wrap { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
 
@@ -68,7 +68,10 @@
 
 .chip.two::before { background: var(--gold); }
 
-.marquee { margin: 40px -12px; padding: 18px 0; overflow: hidden; background: var(--green-dark); color: var(--lime); rotate: -1.5deg; }
+/* The tilted strip is wider than the screen; .marquee cuts it off at the screen edges so the page cannot slide sideways. */
+.marquee { margin: 12px 0; padding: 30px 0; overflow: hidden; }
+
+.strip { margin: 0 -20px; padding: 18px 0; background: var(--green-dark); color: var(--lime); rotate: -1.5deg; }
 
 .track { display: flex; width: max-content; animation: slide 30s linear infinite; }
 
